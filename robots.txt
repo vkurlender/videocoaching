@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Block stale WordPress paths in case Google still remembers them
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /wp-content/
+Disallow: /wp-includes/
+Disallow: /?p=
+Disallow: /?page_id=
+
+Sitemap: https://videocoaching.co.il/sitemap.xml

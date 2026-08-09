@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>404 — ורד פריאנטה קורלנדר</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;800&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f8f5f0; --paper-deep:#ede7dd;
+      --ink:#14100c; --ink-soft:#2e2722;
+      --stone:#6e6660; --stone-light:#b2a89e;
+      --red:#b40b0a; --red-deep:#8a0807;
+      --font-display:'Fraunces','Frank Ruhl Libre',serif;
+      --font-body:'Inter','Heebo',-apple-system,sans-serif;
+      --font-display-he:'Frank Ruhl Libre','Fraunces',serif;
+      --font-body-he:'Heebo','Inter',sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--paper);color:var(--ink);
+      font-family:var(--font-body);
+      display:flex;align-items:center;justify-content:center;
+      min-height:100vh;padding:2rem;position:relative;}
+    html[dir="rtl"] body{font-family:var(--font-body-he);}
+
+    .lang-switch{position:absolute;top:1.6rem;right:1.8rem;
+      display:flex;gap:0.3rem;align-items:center;}
+    html[dir="rtl"] .lang-switch{right:auto;left:1.8rem;}
+    .lang-switch button{background:none;border:none;
+      font-family:var(--font-body);font-size:0.72rem;font-weight:600;
+      letter-spacing:0.14em;text-transform:uppercase;color:var(--stone);
+      padding:0.5rem 0.65rem;cursor:pointer;transition:color 0.2s;position:relative;}
+    .lang-switch button:hover{color:var(--ink);}
+    .lang-switch button.active{color:var(--red);}
+    .lang-switch button.active::after{content:'';position:absolute;bottom:2px;
+      left:50%;transform:translateX(-50%);width:5px;height:5px;
+      background:var(--red);border-radius:50%;}
+    .lang-switch .divider{color:var(--stone-light);font-size:0.65rem;}
+
+    .wrap{max-width:520px;text-align:center}
+    .code{font-family:var(--font-display);font-size:6rem;font-weight:700;
+      color:var(--red);line-height:1;margin-bottom:1rem}
+    html[dir="rtl"] .code{font-family:var(--font-display-he);}
+    h1{font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin:0 0 1rem}
+    html[dir="rtl"] h1{font-family:var(--font-display-he);font-weight:700;}
+    p{color:var(--ink-soft);line-height:1.7;margin:0 0 2rem;font-size:1.05rem}
+    a{display:inline-block;background:var(--red);color:var(--paper);
+      padding:.9rem 1.7rem;text-decoration:none;font-weight:600;font-size:.8rem;
+      letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
+    a:hover{background:var(--red-deep)}
+
+    [data-lang]{display:none;}
+    [data-lang].active{display:block;}
+
+    @media(max-width:600px){
+      .lang-switch{top:1rem;right:1rem;}
+      html[dir="rtl"] .lang-switch{left:1rem;}
+      .code{font-size:4.5rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-switch">
+    <button data-set-lang="he" class="active">עב</button>
+    <span class="divider">·</span>
+    <button data-set-lang="en">EN</button>
+    <span class="divider">·</span>
+    <button data-set-lang="es">ES</button>
+  </div>
+
+  <div class="wrap">
+    <div class="code">404</div>
+    <h1>
+      <span data-lang="he" class="active">הדף לא נמצא</span>
+      <span data-lang="en">Page not found</span>
+      <span data-lang="es">Página no encontrada</span>
+    </h1>
+    <p>
+      <span data-lang="he" class="active">הדף שחיפשת לא קיים או הועבר. בואו נחזור לעמוד הבית.</span>
+      <span data-lang="en">The page you were looking for doesn’t exist or has moved. Let’s head back home.</span>
+      <span data-lang="es">La página que buscabas no existe o se ha movido. Volvamos al inicio.</span>
+    </p>
+    <a href="/">
+      <span data-lang="he" class="active">חזרה לעמוד הבית</span>
+      <span data-lang="en">Back to home</span>
+      <span data-lang="es">Volver al inicio</span>
+    </a>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    function setLang(lang){
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.toggle('active', el.dataset.lang === lang);
+      });
+      buttons.forEach(b => {
+        b.classList.toggle('active', b.dataset.setLang === lang);
+      });
+    }
+    buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+  </script>
+</body>
+</html>
